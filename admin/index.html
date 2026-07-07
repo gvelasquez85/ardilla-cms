@@ -3,258 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ardilla CMS — Admin demo</title>
-  <meta name="description" content="Admin demo de Ardilla CMS para editar el contenido JSON del sitio de ejemplo Jhon Doe." />
+  <title>Ardilla CMS — Admin</title>
+  <meta name="description" content="Admin funcional para editar el demo de Ardilla CMS." />
   <style>
-    :root {
-      --bg: #07111f;
-      --panel: rgba(12, 19, 33, 0.86);
-      --panel-2: rgba(16, 26, 45, 0.92);
-      --line: rgba(148, 163, 184, 0.18);
-      --text: #e5eefc;
-      --muted: #9fb1cc;
-      --accent: #7cdbff;
-      --accent-2: #7ef0b1;
-      --warn: #ffd37c;
-      --danger: #ff8fb1;
-      --radius: 22px;
-      --shadow: 0 24px 80px rgba(0,0,0,.35);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, #09111f 0%, #07111f 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px;
-    }
+    :root { --bg:#07111f; --panel:rgba(12,19,33,.86); --panel2:rgba(16,26,45,.92); --line:rgba(148,163,184,.18); --text:#e5eefc; --muted:#9fb1cc; --accent:#7cdbff; --accent2:#7ef0b1; --warn:#ffd37c; --radius:22px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, system-ui, sans-serif; background: linear-gradient(180deg, #09111f 0%, #07111f 100%); color:var(--text); padding:24px; }
+    a { color: inherit; }
     .wrap { max-width: 1400px; margin: 0 auto; }
-    .top {
-      display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px;
-      background: rgba(124,219,255,.08); border: 1px solid rgba(124,219,255,.2); color: #d8f7ff;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
-    h1 { margin: 8px 0 6px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; }
-    .sub { color: var(--muted); margin: 0; max-width: 78ch; }
-    .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; margin-top: 18px; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-      overflow: hidden;
-    }
-    .panel-hd { padding: 16px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .panel-hd h2 { margin: 0; font-size: 1rem; }
-    .panel-hd span { color: var(--muted); font-size: 13px; }
-    .panel-bd { padding: 18px; }
-    textarea {
-      width: 100%; min-height: 560px; resize: vertical; border-radius: 18px; border: 1px solid var(--line);
-      background: rgba(2, 6, 23, 0.65); color: #dbeafe; padding: 16px; font-size: 13px; line-height: 1.65; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      outline: none;
-    }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    button, .linkbtn {
-      appearance: none; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--text);
-      padding: 10px 14px; border-radius: 999px; cursor: pointer; text-decoration: none; font-weight: 600; font-size: 14px;
-    }
+    .top { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+    .badge { display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px; background:rgba(124,219,255,.08); border:1px solid rgba(124,219,255,.2); color:#d8f7ff; }
+    .dot { width:10px; height:10px; border-radius:999px; background: var(--accent); }
+    h1 { margin: 8px 0 6px; font-size: clamp(2rem, 4vw, 3.2rem); line-height:1; }
+    .sub { margin:0; max-width:80ch; color: var(--muted); }
+    .grid { display:grid; grid-template-columns: 1.02fr .98fr; gap:16px; margin-top:18px; }
+    .panel { background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(14px); overflow:hidden; }
+    .hd { padding:16px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+    .hd h2 { margin:0; font-size:1rem; }
+    .hd span, .mini { color: var(--muted); font-size:13px; }
+    .bd { padding:18px; }
+    textarea { width:100%; min-height:540px; resize:vertical; border-radius:18px; border:1px solid var(--line); background: rgba(2,6,23,.64); color:#dbeafe; padding:16px; font-size:13px; line-height:1.6; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; outline:none; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    button, .btn { appearance:none; border:1px solid var(--line); background: rgba(255,255,255,.03); color:var(--text); padding:10px 14px; border-radius:999px; cursor:pointer; text-decoration:none; font-weight:600; font-size:14px; }
     button.primary { background: linear-gradient(135deg, rgba(124,219,255,.16), rgba(126,240,177,.12)); border-color: rgba(124,219,255,.35); }
     button.warn { border-color: rgba(255,211,124,.25); }
-    .status { margin-top: 12px; color: var(--muted); font-size: 13px; }
-    .preview { display: grid; gap: 14px; }
-    .hero {
-      padding: 18px; border-radius: 18px; background: linear-gradient(180deg, rgba(124,219,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(124,219,255,.18);
-    }
-    .hero small { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
-    .hero h3 { margin: 10px 0 8px; font-size: 1.8rem; line-height: 1; }
-    .hero p { margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .card { padding: 14px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line); }
-    .card strong { display: block; font-size: 1rem; }
-    .card span { color: var(--muted); font-size: 12px; }
-    .list { display: grid; gap: 10px; }
-    .item {
-      padding: 14px; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid var(--line);
-    }
-    .item h4 { margin: 0 0 4px; font-size: 0.98rem; }
-    .item p { margin: 0; color: var(--muted); font-size: 14px; }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill { padding: 10px 12px; border-radius: 999px; background: rgba(255,255,255,.03); border: 1px solid var(--line); color: #d9e6f7; font-size: 13px; }
-    .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 14px; color: var(--muted); font-size: 13px; }
-    .mini { font-size: 12px; color: var(--muted); }
-    @media (max-width: 980px) { .grid, .cards { grid-template-columns: 1fr; } textarea { min-height: 360px; } }
+    .status { margin-top:12px; color: var(--muted); font-size:13px; }
+    .preview { display:grid; gap:14px; }
+    .preview .hero, .item, .cachebox { padding:18px; border-radius:18px; background: var(--panel2); border:1px solid var(--line); }
+    .preview .hero small { color: var(--accent); text-transform:uppercase; letter-spacing:.12em; }
+    .preview .hero h3 { margin:10px 0 8px; font-size:1.8rem; line-height:1; }
+    .preview .hero p, .item p, .cachebox p { margin:0; color: var(--muted); }
+    .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+    .card { padding:14px; border-radius:16px; background: rgba(255,255,255,.03); border:1px solid var(--line); }
+    .card strong { display:block; margin-bottom:3px; }
+    .card span { color: var(--muted); font-size:12px; }
+    .list { display:grid; gap:10px; }
+    .item h4 { margin:0 0 4px; font-size:0.98rem; }
+    .pill-list { display:flex; flex-wrap:wrap; gap:10px; }
+    .pill { padding:10px 12px; border-radius:999px; background: rgba(255,255,255,.03); border:1px solid var(--line); color:#d9e6f7; font-size:13px; }
+    .foot { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center; margin-top:14px; color: var(--muted); font-size:13px; }
+    @media (max-width: 980px) { .grid, .cards { grid-template-columns:1fr; } textarea { min-height:360px; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <div>
-        <div class="badge"><span class="dot"></span> Ardilla CMS · admin demo</div>
+        <div class="badge"><span class="dot"></span> Ardilla CMS · admin funcional</div>
         <h1>Editor del contenido</h1>
-        <p class="sub">Este admin muestra cómo se gestiona el contenido del demo de Jhon Doe. Editas el JSON, ves la vista previa y descargas el archivo listo para reemplazar <code>content.json</code>.</p>
+        <p class="sub">Edita el JSON, previsualiza el sitio con el template engine y guarda con el backend para refrescar la caché.</p>
       </div>
-      <div class="mini" id="source">Fuente: content.json</div>
+      <div class="mini" id="version">Cache: —</div>
     </div>
 
     <div class="grid">
       <section class="panel">
-        <div class="panel-hd">
+        <div class="hd">
           <div>
             <h2>JSON del contenido</h2>
-            <span>Edición directa del archivo del demo</span>
+            <span>Archivo base del demo</span>
           </div>
           <span id="state">Cargando…</span>
         </div>
-        <div class="panel-bd">
+        <div class="bd">
           <textarea id="editor" spellcheck="false"></textarea>
           <div class="btns">
-            <button class="primary" id="save">Guardar draft</button>
+            <button class="primary" id="save">Guardar y refrescar</button>
             <button id="reset">Restaurar default</button>
             <button class="warn" id="download">Descargar JSON</button>
             <button id="copy">Copiar JSON</button>
-            <a class="linkbtn" href="../index.html" target="_blank" rel="noreferrer">Abrir sitio</a>
+            <a class="btn" href="../" target="_blank" rel="noreferrer">Abrir sitio</a>
           </div>
-          <div class="status" id="status">Listo para editar.</div>
+          <div class="status" id="status">Listo.</div>
         </div>
       </section>
 
       <section class="panel">
-        <div class="panel-hd">
+        <div class="hd">
           <div>
-            <h2>Vista previa</h2>
-            <span>Render del contenido para validar copy y estructura</span>
+            <h2>Vista previa + cache</h2>
+            <span>Lo que verá el sitio público</span>
           </div>
           <span id="updated">—</span>
         </div>
-        <div class="panel-bd preview" id="preview"></div>
+        <div class="bd preview" id="preview"></div>
+        <div class="bd" style="padding-top:0;">
+          <div class="cachebox">
+            <h3 style="margin:0 0 6px; font-size:1rem;">Cache</h3>
+            <p id="cache-status">La versión activa se muestra arriba. Puedes limpiar o volver a subir la caché.</p>
+            <div class="btns" style="margin-top:12px;">
+              <button id="clear-cache">Limpiar cache</button>
+              <button class="primary" id="bump-cache">Bump cache</button>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
 
     <div class="foot">
-      <div>Admin demo sin backend: pensado para mostrar el flujo y servir como base open source.</div>
+      <div>Admin corto, funcional y demostrable.</div>
       <div>Ardilla CMS</div>
     </div>
   </div>
 
+  <script src="../js/template-engine.js"></script>
+  <script src="../js/site-cache.js"></script>
   <script>
-    const STORAGE_KEY = 'ardilla-cms-admin-draft';
     const editor = document.getElementById('editor');
     const preview = document.getElementById('preview');
     const statusEl = document.getElementById('status');
     const stateEl = document.getElementById('state');
     const updatedEl = document.getElementById('updated');
-
-    const defaultJson = async () => {
-      const res = await fetch('../content.json?t=' + Date.now(), { cache: 'no-store' });
-      return await res.text();
-    };
+    const versionEl = document.getElementById('version');
+    const cacheStatusEl = document.getElementById('cache-status');
+    const STORAGE_KEY = 'ardilla-cms-admin-draft';
 
     const escapeHtml = (value) => String(value ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-    function renderPreview(data) {
-      document.title = `${data.name || 'Jhon Doe'} — Ardilla CMS admin`;
-      document.getElementById('source').textContent = `Fuente: ${data.project?.name || 'content.json'}`;
+    async function renderPreview(data) {
+      const [template, version] = await Promise.all([
+        siteCache.text('../templates/home.html'),
+        siteCache.version()
+      ]);
+      data.profileMark = data.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      data.steps = (data.steps || []).map((step, index) => Object.assign({ number: index + 1 }, step));
+      data.cacheVersion = version;
+      preview.innerHTML = SimpleTemplateEngine.render(template, data);
       updatedEl.textContent = data.project?.version || '—';
-      preview.innerHTML = `
-        <div class="hero">
-          <small>${escapeHtml(data.role || '')}</small>
-          <h3>${escapeHtml(data.name || '')}</h3>
-          <p>${escapeHtml(data.hero || '')}</p>
-        </div>
-        <div class="cards">
-          ${(data.metrics || []).map(item => `
-            <div class="card">
-              <strong>${escapeHtml(item.value || '')}</strong>
-              <span>${escapeHtml(item.label || '')}</span>
-            </div>
-          `).join('')}
-        </div>
-        <div class="item">
-          <h4>Resumen</h4>
-          <p>${escapeHtml(data.summary?.title || '')} · ${escapeHtml(data.summary?.text || '')}</p>
-        </div>
-        <div class="item">
-          <h4>Qué demuestra el demo</h4>
-          <p>${escapeHtml(data.about || '')}</p>
-        </div>
-        <div class="item">
-          <h4>Pasos del flujo</h4>
-          <div class="list">
-            ${(data.steps || []).map((item, idx) => `
-              <div class="item" style="padding:12px;">
-                <h4 style="display:flex;align-items:center;gap:8px;"><span class="pill">${idx + 1}</span>${escapeHtml(item.title || '')}</h4>
-                <p>${escapeHtml(item.text || '')}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div class="item">
-          <h4>Stack</h4>
-          <div class="pill-list">${(data.stack || []).map(item => `<span class="pill">${escapeHtml(item)}</span>`).join('')}</div>
-        </div>
-      `;
+      versionEl.textContent = 'Cache: ' + version;
+    }
+
+    async function getDefaultJson() {
+      return await (await fetch('../content.json?t=' + Date.now(), { cache: 'no-store' })).text();
+    }
+
+    async function syncPreview() {
+      const data = JSON.parse(editor.value);
+      stateEl.textContent = localStorage.getItem(STORAGE_KEY) ? 'Draft local' : 'Default JSON';
+      statusEl.textContent = 'JSON válido. Vista previa actualizada.';
+      await renderPreview(data);
+      editor.style.borderColor = 'rgba(126,240,177,.35)';
+      return data;
     }
 
     async function loadInitial() {
       const draft = localStorage.getItem(STORAGE_KEY);
-      if (draft) {
-        editor.value = draft;
-        stateEl.textContent = 'Draft local';
-        statusEl.textContent = 'Cargado desde el navegador (localStorage).';
-      } else {
-        editor.value = await defaultJson();
-        stateEl.textContent = 'Default JSON';
-        statusEl.textContent = 'Cargado desde content.json.';
-      }
-      syncPreview();
+      editor.value = draft || await getDefaultJson();
+      await syncPreview();
     }
 
-    function syncPreview() {
+    document.getElementById('save').addEventListener('click', async () => {
       try {
-        const data = JSON.parse(editor.value);
-        renderPreview(data);
-        stateEl.textContent = localStorage.getItem(STORAGE_KEY) ? 'Draft local' : 'Default JSON';
-        statusEl.textContent = 'JSON válido. La vista previa está actualizada.';
-        editor.style.borderColor = 'rgba(126,240,177,.35)';
-        return data;
+        const data = await syncPreview();
+        const res = await fetch('../api/save.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CMS-TOKEN': 'demo' },
+          body: JSON.stringify({ data })
+        });
+        if (!res.ok) throw new Error('save failed');
+        const result = await res.json();
+        localStorage.removeItem(STORAGE_KEY);
+        await siteCache.refresh();
+        versionEl.textContent = 'Cache: ' + result.version;
+        stateEl.textContent = 'Guardado en servidor';
+        statusEl.textContent = 'Guardado y caché refrescada.';
       } catch (err) {
-        statusEl.textContent = 'JSON inválido: corrige la sintaxis antes de guardar.';
-        editor.style.borderColor = 'rgba(255,143,177,.45)';
-        throw err;
+        console.error(err);
+        statusEl.textContent = 'No se pudo guardar.';
       }
-    }
-
-    document.getElementById('save').addEventListener('click', () => {
-      try {
-        syncPreview();
-        localStorage.setItem(STORAGE_KEY, editor.value);
-        stateEl.textContent = 'Draft local';
-        statusEl.textContent = 'Guardado en este navegador. Para publicar, reemplaza content.json en el repo.';
-      } catch {}
     });
 
     document.getElementById('reset').addEventListener('click', async () => {
       localStorage.removeItem(STORAGE_KEY);
-      editor.value = await defaultJson();
-      stateEl.textContent = 'Default JSON';
+      editor.value = await getDefaultJson();
+      await syncPreview();
       statusEl.textContent = 'Restaurado desde content.json.';
-      syncPreview();
     });
 
-    document.getElementById('download').addEventListener('click', () => {
+    document.getElementById('download').addEventListener('click', async () => {
       try {
-        const data = syncPreview();
+        const data = await syncPreview();
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -268,24 +198,47 @@
 
     document.getElementById('copy').addEventListener('click', async () => {
       try {
-        syncPreview();
         await navigator.clipboard.writeText(editor.value);
-        statusEl.textContent = 'JSON copiado al portapapeles.';
+        statusEl.textContent = 'JSON copiado.';
       } catch {
-        statusEl.textContent = 'No se pudo copiar automáticamente.';
+        statusEl.textContent = 'No se pudo copiar.';
       }
     });
 
-    editor.addEventListener('input', () => {
+    document.getElementById('clear-cache').addEventListener('click', async () => {
+      await siteCache.clear();
+      await siteCache.refresh();
+      cacheStatusEl.textContent = 'Cache del navegador limpiada.';
+      statusEl.textContent = 'Cache limpiada.';
+    });
+
+    document.getElementById('bump-cache').addEventListener('click', async () => {
+      const res = await fetch('../api/cache-version.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CMS-TOKEN': 'demo' },
+        body: JSON.stringify({ action: 'refresh' })
+      });
+      const result = await res.json();
+      await siteCache.refresh();
+      versionEl.textContent = 'Cache: ' + result.version;
+      cacheStatusEl.textContent = 'Versión subida: ' + result.version;
+      statusEl.textContent = 'Cache refrescada.';
+    });
+
+    editor.addEventListener('input', async () => {
       try {
-        syncPreview();
-      } catch {}
+        await syncPreview();
+        localStorage.setItem(STORAGE_KEY, editor.value);
+      } catch (err) {
+        statusEl.textContent = 'JSON inválido: corrige la sintaxis.';
+        editor.style.borderColor = 'rgba(255,143,177,.45)';
+        localStorage.setItem(STORAGE_KEY, editor.value);
+      }
     });
 
     loadInitial().catch(err => {
       console.error(err);
-      stateEl.textContent = 'Error';
-      statusEl.textContent = 'No se pudo cargar el contenido base.';
+      statusEl.textContent = 'No se pudo cargar el admin.';
       editor.value = '{\n  "error": "No se pudo cargar content.json"\n}';
     });
   </script>

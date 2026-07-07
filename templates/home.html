@@ -1,0 +1,72 @@
+<main class="shell">
+  <header class="hero panel">
+    <div>
+      <p class="eyebrow">{{role}}</p>
+      <h1>{{name}}</h1>
+      <p class="lead">{{hero}}</p>
+      <div class="actions">
+        <a class="btn primary" href="admin/">Abrir admin</a>
+        <a class="btn" href="#features">Ver funciones</a>
+      </div>
+    </div>
+    <aside class="meta">
+      <div class="profile-mark">{{profileMark}}</div>
+      <div>
+        <h2>{{summary.title}}</h2>
+        <p>{{summary.text}}</p>
+      </div>
+      <div class="version">Cache v{{cacheVersion}}</div>
+    </aside>
+  </header>
+
+  <section class="panel section" id="features">
+    <div class="section-head">
+      <h3>Qué muestra este demo</h3>
+      <p>Un sitio corto, pero completo: template engine, admin y cache versionada.</p>
+    </div>
+    <div class="cards">
+      {{#each features}}
+      <article class="card">
+        <h4>{{title}}</h4>
+        <p>{{text}}</p>
+      </article>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="panel section">
+    <div class="section-head">
+      <h3>Cómo funciona</h3>
+      <p>El contenido vive en JSON; la vista lo renderiza con el motor de templates; el admin guarda y sube la versión.</p>
+    </div>
+    <div class="steps">
+      {{#each steps}}
+      <div class="step">
+        <div class="num">{{number}}</div>
+        <div>
+          <h4>{{title}}</h4>
+          <p>{{text}}</p>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="panel section">
+    <div class="section-head">
+      <h3>Stack mínimo</h3>
+      <p>Lo necesario para enseñar el proyecto sin inflarlo.</p>
+    </div>
+    <div class="tags">
+      {{#each stack}}<span class="tag">{{this}}</span>{{/each}}
+    </div>
+  </section>
+
+  <footer class="footer panel">
+    <div>{{cta}}</div>
+    <div class="footer-links">
+      <a href="admin/">Admin</a>
+      <a href="api/cache-version.php" target="_blank" rel="noreferrer">Cache JSON</a>
+    </div>
+  </footer>
+</main>
