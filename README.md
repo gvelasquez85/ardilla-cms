@@ -13,6 +13,7 @@ Demo open source de un sitio profesional de una sola página, pensado para mostr
 ## Estructura
 
 - `index.html` → página pública
+- `admin/index.html` → admin demo con editor y preview
 - `content.json` → contenido del perfil y del demo
 - `README.md` → guía rápida del proyecto
 
