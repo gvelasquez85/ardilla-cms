@@ -1,0 +1,58 @@
+{
+  "project": {
+    "name": "Ardilla CMS",
+    "version": "v1 demo open source"
+  },
+  "name": "Jhon Doe",
+  "role": "Estrategia digital · IA · Experiencia de cliente",
+  "hero": "Un ejemplo de una sola página que muestra cómo Ardilla CMS convierte contenido editable en una presentación profesional, clara y fácil de mantener.",
+  "summary": {
+    "title": "IA · CX · producto",
+    "text": "Un demo pensado para mostrar el valor del CMS sin ruido."
+  },
+  "about": "Ardilla CMS separa el contenido de la presentación, permite editar sin romper el sitio y deja una base limpia para publicar un perfil profesional abierto al mundo. Esta demo resume lo que hemos venido construyendo: un sitio fácil de administrar, con contenido modular, un flujo simple de publicación y una arquitectura pensada para mantenerse en el tiempo.",
+  "metrics": [
+    { "value": "1 página", "label": "sitio demo" },
+    { "value": "JSON + HTML", "label": "contenido administrable" },
+    { "value": "Git → publish", "label": "flujo de despliegue" }
+  ],
+  "features": [
+    {
+      "title": "Contenido separado",
+      "text": "Los textos viven en JSON y la página solo los consume. Eso hace que el sitio sea fácil de mantener y de clonar para otros perfiles."
+    },
+    {
+      "title": "Presentación limpia",
+      "text": "El diseño está contenido en una sola página bien estructurada, para que el demo sea claro y no distraiga con complejidad innecesaria."
+    },
+    {
+      "title": "Listo para open source",
+      "text": "El repo queda como ejemplo público: documentación básica, una portada profesional y una arquitectura que cualquiera puede entender."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Editas el contenido",
+      "text": "Cambias la información en content.json: nombre, resumen, métricas, pasos y stack."
+    },
+    {
+      "title": "La página lo renderiza",
+      "text": "index.html lee el JSON y pinta el perfil sin necesitar una base de datos ni un build complejo."
+    },
+    {
+      "title": "Publicas por Git",
+      "text": "El repo se sube a GitHub y se puede desplegar con el flujo que prefieras, manteniendo todo simple y reproducible."
+    }
+  ],
+  "stack": [
+    "HTML semántico",
+    "CSS responsive",
+    "JavaScript mínimo",
+    "Contenido en JSON",
+    "Arquitectura file-based",
+    "Repo open source"
+  ],
+  "cta": {
+    "text": "Repositorio pensado para open source: limpio, explicativo y fácil de clonar."
+  }
+}
